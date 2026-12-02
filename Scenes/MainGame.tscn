@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://itnp3dnsttcx"]
 
 [ext_resource type="Script" uid="uid://c56ddc2kks1tm" path="res://Scripts/Player.gd" id="1_8etcy"]
+[ext_resource type="Script" uid="uid://v7jlc65017xl" path="res://Scripts/TagHandler.gd" id="2_frf35"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cekun"]
 size = Vector2(50, 50)
@@ -12,18 +13,36 @@ size = Vector2(1, 1)
 
 [node name="MainGame" type="Node2D" unique_id=543754548]
 
-[node name="Player" type="CharacterBody2D" parent="." unique_id=2048109923]
+[node name="Player1" type="CharacterBody2D" parent="." unique_id=2048109923]
 position = Vector2(500, 300)
 script = ExtResource("1_8etcy")
+Tagged = false
 
-[node name="ColorRect" type="ColorRect" parent="Player" unique_id=183687285]
+[node name="ColorRect" type="ColorRect" parent="Player1" unique_id=183687285]
 offset_left = -25.0
 offset_top = -25.0
 offset_right = 25.0
 offset_bottom = 25.0
+color = Color(0.3529412, 0.57254905, 1, 1)
 metadata/_edit_use_anchors_ = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1658764910]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player1" unique_id=1658764910]
+shape = SubResource("RectangleShape2D_cekun")
+
+[node name="Player2" type="CharacterBody2D" parent="." unique_id=573689232]
+position = Vector2(1420, 300)
+script = ExtResource("1_8etcy")
+PlayerID = 2
+
+[node name="ColorRect" type="ColorRect" parent="Player2" unique_id=1104471283]
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = 25.0
+color = Color(0.93333334, 0.17254902, 0.3529412, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player2" unique_id=638808]
 shape = SubResource("RectangleShape2D_cekun")
 
 [node name="Floor" type="MeshInstance2D" parent="." unique_id=1743889766]
@@ -39,3 +58,6 @@ shape = SubResource("RectangleShape2D_pa3pj")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=268942228]
 offset = Vector2(960, 540)
+
+[node name="TagHandler" type="Node2D" parent="." unique_id=340349056]
+script = ExtResource("2_frf35")
