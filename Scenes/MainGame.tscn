@@ -1,16 +1,41 @@
 [gd_scene format=3 uid="uid://itnp3dnsttcx"]
 
+[ext_resource type="Script" uid="uid://c56ddc2kks1tm" path="res://Scripts/Player.gd" id="1_8etcy"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cekun"]
+size = Vector2(50, 50)
+
+[sub_resource type="QuadMesh" id="QuadMesh_cekun"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pa3pj"]
+size = Vector2(1, 1)
 
 [node name="MainGame" type="Node2D" unique_id=543754548]
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=2048109923]
+position = Vector2(500, 300)
+script = ExtResource("1_8etcy")
 
 [node name="ColorRect" type="ColorRect" parent="Player" unique_id=183687285]
-offset_left = -10.0
-offset_top = -10.0
-offset_right = 10.0
-offset_bottom = 10.0
+offset_left = -25.0
+offset_top = -25.0
+offset_right = 25.0
+offset_bottom = 25.0
+metadata/_edit_use_anchors_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1658764910]
 shape = SubResource("RectangleShape2D_cekun")
+
+[node name="Floor" type="MeshInstance2D" parent="." unique_id=1743889766]
+position = Vector2(960, 1030)
+scale = Vector2(1920, 100)
+mesh = SubResource("QuadMesh_cekun")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Floor" unique_id=625284808]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor/StaticBody2D" unique_id=1534623348]
+scale = Vector2(0.99999994, 1)
+shape = SubResource("RectangleShape2D_pa3pj")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=268942228]
+offset = Vector2(960, 540)

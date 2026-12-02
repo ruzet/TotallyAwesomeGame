@@ -1,0 +1,67 @@
+class_name Player
+extends CharacterBody2D
+
+@export var Tagged = false
+@export var PlayerID = 1
+
+const RegularSpeed = 300.0
+const TaggedSpeed = 350.0
+const RegularTurnMult = 5
+const TaggedTurnMult = 999
+
+const JumpPower = 800.0
+const Gravity = 1200.0
+const RegularCoyoteTime = 0.2
+const TaggedCoyoteTime = 0.4
+
+const RegularAccel = 1000.0
+const RegularDecel = 350.0
+const TaggedAccel = 9999.0
+const TaggedDecel = 9999.0
+
+var Direction = Vector2.ZERO
+var XVelocity = 0.0
+var YVelocity = 0.0
+var CoyoteTimer = 0.0
+var JustJumped = false
+var LastOnGround = false
+
+func _input(Event: InputEvent) -> void:
+	if Event.is_action_pressed("P" + str(PlayerID) + "Up") && (is_on_floor() || CoyoteTimer > 0) && JustJumped == false:
+		JustJumped = true
+		YVelocity = -JumpPower
+		await get_tree().create_timer(0.1).timeout
+		JustJumped = false
+
+func _physics_process(Delta: float) -> void:
+	var ChosenSpeed = TaggedSpeed if Tagged else RegularSpeed
+	var ChosenAccel = TaggedAccel if Tagged else RegularAccel
+	var ChosenDecel = TaggedDecel if Tagged else RegularDecel
+	var ChosenTurnMult = TaggedTurnMult if Tagged else RegularTurnMult
+	var ChosenCoyoteTime = TaggedCoyoteTime if Tagged else RegularCoyoteTime
+	if CoyoteTimer > 0: CoyoteTimer -= Delta
+	
+	Direction = Input.get_vector(
+		"P" + str(PlayerID) + "Left",
+		"P" + str(PlayerID) + "Right",
+		"P" + str(PlayerID) + "Up",
+		"P" + str(PlayerID) + "Down")
+		
+	if !is_on_floor() && LastOnGround == true:
+		CoyoteTimer = ChosenCoyoteTime
+		
+	if Direction.x != 0:
+		if sign(XVelocity) != sign(Direction.x): ChosenAccel *= ChosenTurnMult
+		if is_on_floor(): ChosenTurnMult /= 5.0
+		XVelocity = move_toward(XVelocity, Direction.x * ChosenSpeed, ChosenAccel * Delta)
+	else:
+		XVelocity = move_toward(XVelocity, 0.0, ChosenDecel * Delta)
+	
+	if is_on_floor():
+		if JustJumped == false: YVelocity = 0.0
+	else:
+		YVelocity += (Gravity * (1.5 if YVelocity < 0.0 else 1.0)) * Delta
+	velocity = Vector2(XVelocity, YVelocity)
+	LastOnGround = is_on_floor()
+	move_and_slide()
+	
