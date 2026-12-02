@@ -1,5 +1,16 @@
 [gd_scene format=3 uid="uid://itnp3dnsttcx"]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cekun"]
+
 [node name="MainGame" type="Node2D" unique_id=543754548]
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=2048109923]
+
+[node name="ColorRect" type="ColorRect" parent="Player" unique_id=183687285]
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1658764910]
+shape = SubResource("RectangleShape2D_cekun")
