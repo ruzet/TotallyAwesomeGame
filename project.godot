@@ -32,6 +32,10 @@ version_control/autoload_on_startup=true
 
 enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg", "res://addons/spaces_uploads/plugin.cfg")
 
+[global_group]
+
+Players="Players in the game"
+
 [input]
 
 P1Right={

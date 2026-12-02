@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c56ddc2kks1tm" path="res://Scripts/Player.gd" id="1_8etcy"]
 [ext_resource type="Script" uid="uid://v7jlc65017xl" path="res://Scripts/TagHandler.gd" id="2_frf35"]
+[ext_resource type="Script" uid="uid://b4uyowun2cxbx" path="res://Scripts/Camera.gd" id="2_yprpe"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cekun"]
 size = Vector2(50, 50)
@@ -13,7 +14,7 @@ size = Vector2(1, 1)
 
 [node name="MainGame" type="Node2D" unique_id=543754548]
 
-[node name="Player1" type="CharacterBody2D" parent="." unique_id=2048109923]
+[node name="Player1" type="CharacterBody2D" parent="." unique_id=2048109923 groups=["Players"]]
 position = Vector2(500, 300)
 script = ExtResource("1_8etcy")
 Tagged = false
@@ -29,7 +30,7 @@ metadata/_edit_use_anchors_ = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player1" unique_id=1658764910]
 shape = SubResource("RectangleShape2D_cekun")
 
-[node name="Player2" type="CharacterBody2D" parent="." unique_id=573689232]
+[node name="Player2" type="CharacterBody2D" parent="." unique_id=573689232 groups=["Players"]]
 position = Vector2(1420, 300)
 script = ExtResource("1_8etcy")
 PlayerID = 2
@@ -57,7 +58,12 @@ scale = Vector2(0.99999994, 1)
 shape = SubResource("RectangleShape2D_pa3pj")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=268942228]
-offset = Vector2(960, 540)
+limit_left = 0
+limit_top = 0
+limit_right = 1920
+limit_bottom = 1080
+limit_smoothed = true
+script = ExtResource("2_yprpe")
 
 [node name="TagHandler" type="Node2D" parent="." unique_id=340349056]
 script = ExtResource("2_frf35")

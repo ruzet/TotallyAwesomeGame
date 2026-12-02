@@ -5,7 +5,7 @@ extends CharacterBody2D
 @export var Tagged = true
 @export var TagIFrames = false
 
-@onready var TagHandler = "../TagHandler"
+@onready var TagHandler = $"../TagHandler"
 
 const RegularSpeed = 300.0
 const TaggedSpeed = 350.0
@@ -69,8 +69,9 @@ func _physics_process(Delta: float) -> void:
 	LastOnGround = is_on_floor()
 	move_and_slide()
 	
-	for i in get_slide_collision_count():
-		var Collider = get_slide_collision(i).get_collider()
-		if Collider is Player && !Collider.TagIFrames:
-			TagHandler.Tag(self, Collider)
+	if Tagged:
+		for i in get_slide_collision_count():
+			var Collider = get_slide_collision(i).get_collider()
+			if Collider is Player && !Collider.TagIFrames:
+				TagHandler.Tag(self, Collider)
 	
