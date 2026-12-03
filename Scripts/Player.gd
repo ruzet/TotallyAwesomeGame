@@ -23,18 +23,18 @@ const TaggedAccel = 9999.0
 const TaggedDecel = 9999.0
 
 var Direction = Vector2.ZERO
-var XVelocity = 0.0
-var YVelocity = 0.0
 var CoyoteTimer = 0.0
 var TagIFrameTimer = 0.0
+var KnockbackTimer = 0.0
+var Knockback = false
 var JustJumped = false
 var LastOnGround = false
 var Hitstun = false
 
 func _input(Event: InputEvent) -> void:
-	if Event.is_action_pressed("P" + str(PlayerID) + "Up") && (is_on_floor() || CoyoteTimer > 0) && JustJumped == false:
+	if Event.is_action_pressed("P" + str(PlayerID) + "Up") && (is_on_floor() || CoyoteTimer > 0) && !JustJumped:
 		JustJumped = true
-		YVelocity = -JumpPower
+		velocity.y = -JumpPower
 		await get_tree().create_timer(0.1).timeout
 		JustJumped = false
 
@@ -47,7 +47,9 @@ func _physics_process(Delta: float) -> void:
 	var ChosenCoyoteTime = TaggedCoyoteTime if Tagged else RegularCoyoteTime
 	if CoyoteTimer > 0: CoyoteTimer -= Delta
 	if TagIFrameTimer > 0: TagIFrameTimer -= Delta
+	if KnockbackTimer > 0: KnockbackTimer -= Delta
 	TagIFrames = TagIFrameTimer > 0
+	Knockback = KnockbackTimer
 	
 	Direction = Input.get_vector(
 		"P" + str(PlayerID) + "Left",
@@ -59,23 +61,25 @@ func _physics_process(Delta: float) -> void:
 		CoyoteTimer = ChosenCoyoteTime
 		
 	if Direction.x != 0:
-		if sign(XVelocity) != sign(Direction.x): ChosenAccel *= ChosenTurnMult
+		if sign(velocity.x) != sign(Direction.x): ChosenAccel *= ChosenTurnMult
 		if is_on_floor(): ChosenTurnMult /= 5.0
-		XVelocity = move_toward(XVelocity, Direction.x * ChosenSpeed, ChosenAccel * Delta)
+		velocity.x = move_toward(velocity.x, Direction.x * ChosenSpeed, ChosenAccel * Delta)
 	else:
-		XVelocity = move_toward(XVelocity, 0.0, ChosenDecel * Delta)
+		velocity.x = move_toward(velocity.x, 0.0, ChosenDecel * Delta)
 	
 	if is_on_floor():
-		if JustJumped == false: YVelocity = 0.0
+		if !JustJumped && !Knockback: velocity.y = 0.0
 	else:
-		YVelocity += (Gravity * (1.5 if YVelocity < 0.0 else 1.0)) * Delta
-	velocity = Vector2(XVelocity, YVelocity)
+		velocity.y += (Gravity * (1.5 if velocity.y < 0.0 else 1.0)) * Delta
+	velocity = Vector2(velocity.x, velocity.y)
 	LastOnGround = is_on_floor()
 	move_and_slide()
 	
-	if Tagged:
-		for i in get_slide_collision_count():
-			var Collider = get_slide_collision(i).get_collider()
-			if Collider is Player && !Collider.TagIFrames:
-				TagHandler.Tag(self, Collider)
+	for i in get_slide_collision_count():
+		var Collider = get_slide_collision(i).get_collider()
+		var Normal = get_slide_collision(i).get_normal()
+		if Tagged: if Collider is Player && !Collider.TagIFrames: TagHandler.Tag(self, Collider)
+		elif Knockback:
+			if velocity.dot(Normal) < 0:
+				velocity.bounce(Normal)
 	
