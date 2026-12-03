@@ -57,7 +57,7 @@ mesh = SubResource("QuadMesh_cekun")
 scale = Vector2(0.99999994, 1)
 shape = SubResource("RectangleShape2D_pa3pj")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=268942228]
+[node name="Camera" type="Camera2D" parent="." unique_id=268942228]
 limit_left = 0
 limit_top = 0
 limit_right = 1920
@@ -67,3 +67,19 @@ script = ExtResource("2_yprpe")
 
 [node name="TagHandler" type="Node2D" parent="." unique_id=340349056]
 script = ExtResource("2_frf35")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=572112311]
+
+[node name="Root" type="Control" parent="UI" unique_id=953580475]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="UI/Root" unique_id=230953306]
+layout_mode = 0
+offset_right = 1463.0
+offset_bottom = 593.0
+text = "Tag! You're It!"

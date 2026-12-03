@@ -1,31 +1,48 @@
 extends Camera2D
 
-const MinXSize = 500
+const MinXSize = 100
 const Margin = 200
-const PositionSpeed = 2
-const ZoomSpeed = 0.7
+const PositionSpeed = 3.4
+const ZoomSpeed = 1.2
 const WindowSize = Vector2(1920, 1080)
 
+var CustomZoom = Vector2.ZERO
+var CustomPosition = Vector2.ZERO
+var CustomVariables = false
+
 func _process(Delta: float) -> void:
-	var Players := get_tree().get_nodes_in_group("Players")
+	var Players = get_tree().get_nodes_in_group("Players")
+	if CustomVariables:
+		zoom = CustomZoom
+		global_position = CustomPosition
+		return
 	if Players.is_empty(): return
-	var RightestX: float
-	var LeftestX: float
-	var UppestY: float
-	var DownestY: float
+	
+	var FirstPosition = Players[0].global_position
+	var MinX = FirstPosition.x
+	var MaxX = FirstPosition.x
+	var MinY = FirstPosition.y
+	var MaxY = FirstPosition.y
 	var TargetPosition = Vector2.ZERO
-	var TargetSize = Vector2(1920, 1080)
+	var XSize: float
+	var YSize: float
+	var RequiredX: float
+	var TargetX: float
+	var TargetSize: Vector2
 	
 	for ActivePlayer: Player in Players:
 		var PlayerPosition = ActivePlayer.global_position
-		RightestX = max(PlayerPosition.x, RightestX)
-		LeftestX = min(PlayerPosition.x, LeftestX)
-		UppestY = max(PlayerPosition.y, UppestY)
-		DownestY = min(PlayerPosition.y, DownestY)
+		MinX = min(MinX, PlayerPosition.x)
+		MaxX = max(MaxX, PlayerPosition.x)
+		MinY = min(MinY, PlayerPosition.y)
+		MaxY = max(MaxY, PlayerPosition.y)
 		TargetPosition += PlayerPosition
-	TargetSize.x = max(abs(RightestX - LeftestX) * SizeScale, MinXSize)
-	TargetSize.x = min(TargetSize.x, WindowSize.x)
-	TargetSize.y = TargetSize.x / WindowSize.aspect()
+		
+	XSize = (MaxX - MinX) + Margin
+	YSize = (MaxY - MinY) + Margin
+	RequiredX = max(XSize, YSize * WindowSize.aspect())
+	TargetX = clamp(RequiredX, MinXSize, WindowSize.x)
+	TargetSize = Vector2(TargetX, TargetX / WindowSize.aspect())
 	TargetPosition /= Players.size()
 	global_position = global_position.lerp(TargetPosition, PositionSpeed * Delta)
 	zoom = zoom.lerp(WindowSize / TargetSize, ZoomSpeed * Delta)

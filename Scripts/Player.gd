@@ -29,6 +29,7 @@ var CoyoteTimer = 0.0
 var TagIFrameTimer = 0.0
 var JustJumped = false
 var LastOnGround = false
+var Hitstun = false
 
 func _input(Event: InputEvent) -> void:
 	if Event.is_action_pressed("P" + str(PlayerID) + "Up") && (is_on_floor() || CoyoteTimer > 0) && JustJumped == false:
@@ -38,12 +39,15 @@ func _input(Event: InputEvent) -> void:
 		JustJumped = false
 
 func _physics_process(Delta: float) -> void:
+	if Hitstun: return
 	var ChosenSpeed = TaggedSpeed if Tagged else RegularSpeed
 	var ChosenAccel = TaggedAccel if Tagged else RegularAccel
 	var ChosenDecel = TaggedDecel if Tagged else RegularDecel
 	var ChosenTurnMult = TaggedTurnMult if Tagged else RegularTurnMult
 	var ChosenCoyoteTime = TaggedCoyoteTime if Tagged else RegularCoyoteTime
 	if CoyoteTimer > 0: CoyoteTimer -= Delta
+	if TagIFrameTimer > 0: TagIFrameTimer -= Delta
+	TagIFrames = TagIFrameTimer > 0
 	
 	Direction = Input.get_vector(
 		"P" + str(PlayerID) + "Left",
