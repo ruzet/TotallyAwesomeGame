@@ -31,6 +31,15 @@ var JustJumped = false
 var LastOnGround = false
 var Hitstun = false
 
+func _RotateBasedOnGround():
+	if is_on_floor():
+		if JustJumped: return
+		if get_floor_angle() > floor_max_angle: return
+		var FloorAngle = get_floor_angle()
+		rotation = FloorAngle
+	else:
+		rotation = 0
+
 func _input(Event: InputEvent) -> void:
 	if Event.is_action_pressed("P" + str(PlayerID) + "Up") && (is_on_floor() || CoyoteTimer > 0) && !JustJumped:
 		JustJumped = true
@@ -49,7 +58,7 @@ func _physics_process(Delta: float) -> void:
 	if TagIFrameTimer > 0: TagIFrameTimer -= Delta
 	if KnockbackTimer > 0: KnockbackTimer -= Delta
 	TagIFrames = TagIFrameTimer > 0
-	Knockback = KnockbackTimer
+	Knockback = KnockbackTimer > 0
 	$"TagIndicator".visible = Tagged
 	
 	Direction = Input.get_vector(
@@ -58,26 +67,26 @@ func _physics_process(Delta: float) -> void:
 		"P" + str(PlayerID) + "Up",
 		"P" + str(PlayerID) + "Down")
 		
-	if !is_on_floor() && LastOnGround == true:
-		CoyoteTimer = ChosenCoyoteTime
-		
+	if !is_on_floor() && LastOnGround == true && !JustJumped: CoyoteTimer = ChosenCoyoteTime
 	if Direction.x != 0:
 		if sign(velocity.x) != sign(Direction.x): ChosenAccel *= ChosenTurnMult
 		if is_on_floor(): ChosenTurnMult /= 5.0
 		velocity.x = move_toward(velocity.x, Direction.x * ChosenSpeed, ChosenAccel * Delta)
-	else:
-		velocity.x = move_toward(velocity.x, 0.0, ChosenDecel * Delta)
+	else: velocity.x = move_toward(velocity.x, 0.0, ChosenDecel * Delta)
 	
 	if is_on_floor():
 		if !JustJumped && !Knockback: velocity.y = 0.0
-	else:
-		velocity.y += (Gravity * (1.5 if velocity.y < 0.0 else 1.0)) * Delta
+	else: velocity.y += (Gravity * (1.5 if velocity.y < 0.0 else 1.0)) * Delta
 	velocity = Vector2(velocity.x, velocity.y)
 	LastOnGround = is_on_floor()
+	var PreMoveVelocity = velocity
 	move_and_slide()
+	_RotateBasedOnGround()
 	
 	for i in get_slide_collision_count():
 		var Collider = get_slide_collision(i).get_collider()
 		var Normal = get_slide_collision(i).get_normal()
-		if Tagged: if Collider is Player && !Collider.TagIFrames: TagHandler.Tag(Collider, self)
-		if Knockback: if velocity.dot(Normal) < 0: velocity = velocity.bounce(Normal)
+		if Tagged && Collider is Player && !Collider.TagIFrames: TagHandler.Tag(Collider, self)
+		if Knockback && Collider is not Player && PreMoveVelocity.dot(Normal) <= 0: 
+			velocity = PreMoveVelocity.bounce(Normal)
+			break

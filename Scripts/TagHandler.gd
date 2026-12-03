@@ -39,7 +39,7 @@ func Tag(Receiver: Player, Giver: Player):
 	EndTween.set_parallel(true)
 	EndTween.tween_property(Camera, "CustomPosition", StartingPosition, 2)
 	EndTween.tween_property(Camera, "CustomZoom", StartingZoom, 2)
-	EndTween.tween_property(TagText, "global_position", Vector2(1920, 185), 2)
+	EndTween.tween_property(TagText, "global_position", Vector2(2500, 185), 2)
 	EndTween.play()
 	
 	await get_tree().create_timer(2).timeout
@@ -50,10 +50,10 @@ func Tag(Receiver: Player, Giver: Player):
 	Giver.velocity.x = GiverBlastForce.x
 	Giver.velocity.y = GiverBlastForce.y
 	Giver.TagIFrameTimer = 3
-	Giver.KnockbackTimer = 2
+	Giver.KnockbackTimer = 0.5
 	Giver.Hitstun = false
 	Receiver.velocity.x = ReceiverBlastForce.x
 	Receiver.velocity.y = ReceiverBlastForce.y
-	Receiver.KnockbackTimer = 2
+	Receiver.KnockbackTimer = 0.5
 	Receiver.Hitstun = false
 	Camera.CustomVariables = false
