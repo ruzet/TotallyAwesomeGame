@@ -50,6 +50,7 @@ func _physics_process(Delta: float) -> void:
 	if KnockbackTimer > 0: KnockbackTimer -= Delta
 	TagIFrames = TagIFrameTimer > 0
 	Knockback = KnockbackTimer
+	$"TagIndicator".visible = Tagged
 	
 	Direction = Input.get_vector(
 		"P" + str(PlayerID) + "Left",
@@ -78,8 +79,5 @@ func _physics_process(Delta: float) -> void:
 	for i in get_slide_collision_count():
 		var Collider = get_slide_collision(i).get_collider()
 		var Normal = get_slide_collision(i).get_normal()
-		if Tagged: if Collider is Player && !Collider.TagIFrames: TagHandler.Tag(self, Collider)
-		elif Knockback:
-			if velocity.dot(Normal) < 0:
-				velocity.bounce(Normal)
-	
+		if Tagged: if Collider is Player && !Collider.TagIFrames: TagHandler.Tag(Collider, self)
+		if Knockback: if velocity.dot(Normal) < 0: velocity = velocity.bounce(Normal)

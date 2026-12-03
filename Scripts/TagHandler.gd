@@ -20,7 +20,7 @@ func Tag(Receiver: Player, Giver: Player):
 	TagText.global_position = Vector2(-1400, 185)
 	
 	var StartTween = create_tween()
-	StartTween.set_trans(Tween.TRANS_QUAD)
+	StartTween.set_trans(Tween.TRANS_QUINT)
 	StartTween.set_ease(Tween.EASE_OUT)
 	StartTween.set_parallel(true)
 	StartTween.tween_property(Camera, "CustomPosition", TagPoint, 2)
@@ -34,7 +34,7 @@ func Tag(Receiver: Player, Giver: Player):
 	Giver.Tagged = false
 	
 	var EndTween = create_tween()
-	EndTween.set_trans(Tween.TRANS_QUAD)
+	EndTween.set_trans(Tween.TRANS_QUINT)
 	EndTween.set_ease(Tween.EASE_IN)
 	EndTween.set_parallel(true)
 	EndTween.tween_property(Camera, "CustomPosition", StartingPosition, 2)
