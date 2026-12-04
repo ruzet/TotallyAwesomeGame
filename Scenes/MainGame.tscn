@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://c56ddc2kks1tm" path="res://Scripts/Player.gd" id="1_8etcy"]
 [ext_resource type="Script" uid="uid://v7jlc65017xl" path="res://Scripts/TagHandler.gd" id="2_frf35"]
 [ext_resource type="Script" uid="uid://b4uyowun2cxbx" path="res://Scripts/Camera.gd" id="2_yprpe"]
+[ext_resource type="Script" uid="uid://cas145kmeqog3" path="res://Scripts/PowerHandler.gd" id="4_ybmw1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cekun"]
 size = Vector2(50, 50)
@@ -151,3 +152,6 @@ bbcode_enabled = true
 text = "[i]Tag! You're It!"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Powers" type="Node2D" parent="." unique_id=920421537]
+script = ExtResource("4_ybmw1")
