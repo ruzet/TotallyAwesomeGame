@@ -1,5 +1,9 @@
 extends Power
 
+func _init() -> void:
+	IconPath = "res://Assets/SuperJump.png"
+	Lingering = false
+
 func OnSpawn(User: Player):
 	User.JustJumped = true
 	User.velocity.y = -1500

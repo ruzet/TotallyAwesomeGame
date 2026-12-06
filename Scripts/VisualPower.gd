@@ -15,7 +15,7 @@ func _ready() -> void:
 	SpriteNode.scale = Vector2(0.5, 0.5)
 	CircleShape.radius = 30
 	CollisionNode.shape = CircleShape
-	CollisionNode.scale = Vector2(1.5, 1.5)
+	CollisionNode.scale = Vector2(1.3, 1.3)
 	AreaNode.add_child(CollisionNode)
 	AreaNode.body_entered.connect(_PowerCollected)
 

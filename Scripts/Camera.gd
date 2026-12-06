@@ -1,7 +1,7 @@
 extends Camera2D
 
 const MinXSize = 100
-const Margin = 200
+const Margin = 400
 const PositionSpeed = 10
 const ZoomSpeed = 4
 const WindowSize = Vector2(1920, 1080)

@@ -41,18 +41,10 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Player1" type="CharacterBody2D" parent="." unique_id=2048109923 groups=["Players"]]
-position = Vector2(500, 700)
+position = Vector2(300, 800)
 floor_snap_length = 400.0
 script = ExtResource("1_8etcy")
 Tagged = false
-
-[node name="TextureRect" type="TextureRect" parent="Player1" unique_id=66821164]
-modulate = Color(0.18624946, 0.45448083, 0.99999374, 1)
-offset_left = -25.0
-offset_top = -25.0
-offset_right = 25.0
-offset_bottom = 25.0
-texture = ExtResource("2_ybmw1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player1" unique_id=1658764910]
 visible = false
@@ -73,19 +65,15 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_321ql")
 
+[node name="Sprite2D" type="Sprite2D" parent="Player1" unique_id=337072960]
+modulate = Color(0.18431373, 0.45490196, 1, 1)
+texture = ExtResource("2_ybmw1")
+
 [node name="Player2" type="CharacterBody2D" parent="." unique_id=573689232 groups=["Players"]]
-position = Vector2(1420, 700)
+position = Vector2(1620, 800)
 floor_snap_length = 400.0
 script = ExtResource("1_8etcy")
 PlayerID = 2
-
-[node name="TextureRect" type="TextureRect" parent="Player2" unique_id=1424028942]
-modulate = Color(0.93333334, 0.17254902, 0.3529412, 1)
-offset_left = -25.0
-offset_top = -25.0
-offset_right = 25.0
-offset_bottom = 25.0
-texture = ExtResource("2_ybmw1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player2" unique_id=638808]
 visible = false
@@ -106,40 +94,9 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_321ql")
 
-[node name="Collidable" type="MeshInstance2D" parent="." unique_id=1743889766]
-position = Vector2(960, 1030)
-scale = Vector2(1920, 100)
-mesh = SubResource("QuadMesh_cekun")
-
-[node name="StaticBody2D" type="StaticBody2D" parent="Collidable" unique_id=625284808]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Collidable/StaticBody2D" unique_id=1534623348]
-scale = Vector2(0.99999994, 1)
-shape = SubResource("RectangleShape2D_pa3pj")
-
-[node name="Collidable2" type="MeshInstance2D" parent="." unique_id=1772466313]
-position = Vector2(1872.9999, 117.00001)
-rotation = 1.5707964
-scale = Vector2(1920, 100)
-mesh = SubResource("QuadMesh_cekun")
-
-[node name="StaticBody2D" type="StaticBody2D" parent="Collidable2" unique_id=1539039898]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Collidable2/StaticBody2D" unique_id=1811192440]
-scale = Vector2(0.99999994, 1)
-shape = SubResource("RectangleShape2D_pa3pj")
-
-[node name="Collidable3" type="MeshInstance2D" parent="." unique_id=1629821892]
-position = Vector2(49.999878, 117.00001)
-rotation = 4.712389
-scale = Vector2(1920, 100)
-mesh = SubResource("QuadMesh_cekun")
-
-[node name="StaticBody2D" type="StaticBody2D" parent="Collidable3" unique_id=350566151]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Collidable3/StaticBody2D" unique_id=102577645]
-scale = Vector2(0.99999994, 1)
-shape = SubResource("RectangleShape2D_pa3pj")
+[node name="Sprite2D" type="Sprite2D" parent="Player2" unique_id=1123537710]
+modulate = Color(0.93333334, 0.17254902, 0.3529412, 1)
+texture = ExtResource("2_ybmw1")
 
 [node name="Camera" type="Camera2D" parent="." unique_id=268942228]
 limit_left = 0
@@ -154,3 +111,131 @@ script = ExtResource("2_frf35")
 
 [node name="Powers" type="Node2D" parent="." unique_id=920421537]
 script = ExtResource("4_ybmw1")
+
+[node name="Map" type="Node2D" parent="." unique_id=694391878]
+
+[node name="Floor" type="MeshInstance2D" parent="Map" unique_id=1743889766]
+position = Vector2(960, 1030)
+scale = Vector2(1920, 100)
+mesh = SubResource("QuadMesh_cekun")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Map/Floor" unique_id=625284808]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Floor/StaticBody2D" unique_id=1534623348]
+scale = Vector2(0.99999994, 1)
+shape = SubResource("RectangleShape2D_pa3pj")
+
+[node name="Floor2" type="MeshInstance2D" parent="Map" unique_id=592698630]
+position = Vector2(956, 844)
+scale = Vector2(800, 40)
+mesh = SubResource("QuadMesh_cekun")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Map/Floor2" unique_id=1279033503]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Floor2/StaticBody2D" unique_id=12243005]
+scale = Vector2(0.99999994, 1)
+shape = SubResource("RectangleShape2D_pa3pj")
+
+[node name="Floor3" type="MeshInstance2D" parent="Map" unique_id=865119319]
+position = Vector2(467, 649)
+rotation = 0.17453292
+scale = Vector2(600, 40)
+mesh = SubResource("QuadMesh_cekun")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Map/Floor3" unique_id=1892930530]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Floor3/StaticBody2D" unique_id=1007355929]
+scale = Vector2(0.99999994, 1)
+shape = SubResource("RectangleShape2D_pa3pj")
+
+[node name="Floor6" type="MeshInstance2D" parent="Map" unique_id=1204836023]
+position = Vector2(760, 303)
+rotation = 0.34906584
+scale = Vector2(500, 40)
+mesh = SubResource("QuadMesh_cekun")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Map/Floor6" unique_id=2037852651]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Floor6/StaticBody2D" unique_id=632795274]
+scale = Vector2(0.99999994, 1)
+shape = SubResource("RectangleShape2D_pa3pj")
+
+[node name="Floor4" type="MeshInstance2D" parent="Map" unique_id=1735874568]
+position = Vector2(939.99994, 582)
+scale = Vector2(200, 40)
+mesh = SubResource("QuadMesh_cekun")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Map/Floor4" unique_id=869135588]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Floor4/StaticBody2D" unique_id=336682293]
+scale = Vector2(0.99999994, 1)
+shape = SubResource("RectangleShape2D_pa3pj")
+
+[node name="Floor7" type="MeshInstance2D" parent="Map" unique_id=1495671866]
+position = Vector2(350.00003, 305)
+scale = Vector2(300, 40)
+mesh = SubResource("QuadMesh_cekun")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Map/Floor7" unique_id=1464102098]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Floor7/StaticBody2D" unique_id=1534862710]
+scale = Vector2(0.99999994, 1)
+shape = SubResource("RectangleShape2D_pa3pj")
+
+[node name="Floor8" type="MeshInstance2D" parent="Map" unique_id=2079638955]
+position = Vector2(1619, 324.99994)
+rotation = -0.5235988
+scale = Vector2(300, 40)
+mesh = SubResource("QuadMesh_cekun")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Map/Floor8" unique_id=1253622997]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Floor8/StaticBody2D" unique_id=896261111]
+scale = Vector2(0.99999994, 1)
+shape = SubResource("RectangleShape2D_pa3pj")
+
+[node name="Floor5" type="MeshInstance2D" parent="Map" unique_id=1814642013]
+position = Vector2(1263, 494)
+scale = Vector2(200, 40)
+mesh = SubResource("QuadMesh_cekun")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Map/Floor5" unique_id=792757901]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Floor5/StaticBody2D" unique_id=444879136]
+scale = Vector2(0.99999994, 1)
+shape = SubResource("RectangleShape2D_pa3pj")
+
+[node name="Wall" type="MeshInstance2D" parent="Map" unique_id=1772466313]
+position = Vector2(1872.9999, 117.00001)
+rotation = 1.5707964
+scale = Vector2(1920, 100)
+mesh = SubResource("QuadMesh_cekun")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Map/Wall" unique_id=1539039898]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Wall/StaticBody2D" unique_id=1811192440]
+scale = Vector2(0.99999994, 1)
+shape = SubResource("RectangleShape2D_pa3pj")
+
+[node name="Wall2" type="MeshInstance2D" parent="Map" unique_id=1629821892]
+position = Vector2(49.999878, 117.00001)
+rotation = -1.5707964
+scale = Vector2(1920, 100)
+mesh = SubResource("QuadMesh_cekun")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Map/Wall2" unique_id=350566151]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Wall2/StaticBody2D" unique_id=102577645]
+scale = Vector2(0.99999994, 1)
+shape = SubResource("RectangleShape2D_pa3pj")
+
+[node name="Ceiling" type="MeshInstance2D" parent="Map" unique_id=209167453]
+position = Vector2(960, 50)
+scale = Vector2(1919.9999, 99.99999)
+mesh = SubResource("QuadMesh_cekun")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Map/Ceiling" unique_id=895235920]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Ceiling/StaticBody2D" unique_id=1980141585]
+scale = Vector2(0.99999994, 1)
+shape = SubResource("RectangleShape2D_pa3pj")
