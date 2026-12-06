@@ -85,7 +85,6 @@ stretch_mode = 1
 
 [node name="Collidable" type="MeshInstance2D" parent="." unique_id=1743889766]
 position = Vector2(960, 1030)
-rotation = 0.34906584
 scale = Vector2(1920, 100)
 mesh = SubResource("QuadMesh_cekun")
 
