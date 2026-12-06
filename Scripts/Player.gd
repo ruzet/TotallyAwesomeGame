@@ -47,6 +47,10 @@ func _input(Event: InputEvent) -> void:
 		velocity.y = -JumpPower
 		await get_tree().create_timer(0.1).timeout
 		JustJumped = false
+	if Event.is_action_pressed("P" + str(PlayerID) + "Down"):
+		if CurrentPower == null: return
+		var PowerScript = load("res://Scripts/Powers/" + CurrentPower + ".gd").new()
+		PowerScript.OnSpawn(self)
 
 func _physics_process(Delta: float) -> void:
 	if Hitstun: return
