@@ -2,8 +2,10 @@
 
 [ext_resource type="Script" uid="uid://c56ddc2kks1tm" path="res://Scripts/Player.gd" id="1_8etcy"]
 [ext_resource type="Script" uid="uid://v7jlc65017xl" path="res://Scripts/TagHandler.gd" id="2_frf35"]
+[ext_resource type="Texture2D" uid="uid://dx5ryuojmmge2" path="res://Assets/Player.png" id="2_ybmw1"]
 [ext_resource type="Script" uid="uid://b4uyowun2cxbx" path="res://Scripts/Camera.gd" id="2_yprpe"]
 [ext_resource type="Script" uid="uid://cas145kmeqog3" path="res://Scripts/PowerHandler.gd" id="4_ybmw1"]
+[ext_resource type="Texture2D" uid="uid://cqc3bwtsqx3ha" path="res://Assets/TagIndicator.png" id="3_321ql"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cekun"]
 size = Vector2(50, 50)
@@ -23,19 +25,19 @@ floor_snap_length = 400.0
 script = ExtResource("1_8etcy")
 Tagged = false
 
-[node name="ColorRect" type="ColorRect" parent="Player1" unique_id=183687285]
+[node name="TextureRect" type="TextureRect" parent="Player1" unique_id=66821164]
+modulate = Color(0.18624946, 0.45448083, 0.99999374, 1)
 offset_left = -25.0
 offset_top = -25.0
 offset_right = 25.0
 offset_bottom = 25.0
-color = Color(0.3529412, 0.57254905, 1, 1)
-metadata/_edit_use_anchors_ = true
+texture = ExtResource("2_ybmw1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player1" unique_id=1658764910]
+visible = false
 shape = SubResource("RectangleShape2D_cekun")
 
 [node name="TagIndicator" type="TextureRect" parent="Player1" unique_id=862172544]
-visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -47,8 +49,7 @@ offset_right = 20.0
 offset_bottom = -30.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("PlaceholderTexture2D_cekun")
-stretch_mode = 1
+texture = ExtResource("3_321ql")
 
 [node name="Player2" type="CharacterBody2D" parent="." unique_id=573689232 groups=["Players"]]
 position = Vector2(1420, 300)
@@ -56,15 +57,16 @@ floor_snap_length = 400.0
 script = ExtResource("1_8etcy")
 PlayerID = 2
 
-[node name="ColorRect" type="ColorRect" parent="Player2" unique_id=1104471283]
+[node name="TextureRect" type="TextureRect" parent="Player2" unique_id=1424028942]
+modulate = Color(0.93333334, 0.17254902, 0.3529412, 1)
 offset_left = -25.0
 offset_top = -25.0
 offset_right = 25.0
 offset_bottom = 25.0
-color = Color(0.93333334, 0.17254902, 0.3529412, 1)
-metadata/_edit_use_anchors_ = true
+texture = ExtResource("2_ybmw1")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Player2" unique_id=638808]
+visible = false
 shape = SubResource("RectangleShape2D_cekun")
 
 [node name="TagIndicator" type="TextureRect" parent="Player2" unique_id=209736516]
