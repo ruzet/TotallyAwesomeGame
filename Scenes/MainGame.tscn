@@ -4,13 +4,11 @@
 [ext_resource type="Script" uid="uid://v7jlc65017xl" path="res://Scripts/TagHandler.gd" id="2_frf35"]
 [ext_resource type="Texture2D" uid="uid://dx5ryuojmmge2" path="res://Assets/Player.png" id="2_ybmw1"]
 [ext_resource type="Script" uid="uid://b4uyowun2cxbx" path="res://Scripts/Camera.gd" id="2_yprpe"]
-[ext_resource type="Script" uid="uid://cas145kmeqog3" path="res://Scripts/PowerHandler.gd" id="4_ybmw1"]
 [ext_resource type="Texture2D" uid="uid://cqc3bwtsqx3ha" path="res://Assets/TagIndicator.png" id="3_321ql"]
+[ext_resource type="Script" uid="uid://cas145kmeqog3" path="res://Scripts/PowerHandler.gd" id="4_ybmw1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cekun"]
 size = Vector2(50, 50)
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_cekun"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_cekun"]
 
@@ -19,8 +17,31 @@ size = Vector2(1, 1)
 
 [node name="MainGame" type="Node2D" unique_id=543754548]
 
+[node name="UI" type="CanvasLayer" parent="." unique_id=572112311]
+
+[node name="Root" type="Control" parent="UI" unique_id=953580475]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TagText" type="RichTextLabel" parent="UI/Root" unique_id=230953306]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = -1400.0
+offset_top = 185.0
+offset_bottom = 485.0
+theme_override_constants/outline_size = 30
+theme_override_font_sizes/italics_font_size = 200
+bbcode_enabled = true
+text = "[i]Tag! You're It!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Player1" type="CharacterBody2D" parent="." unique_id=2048109923 groups=["Players"]]
-position = Vector2(500, 300)
+position = Vector2(500, 700)
 floor_snap_length = 400.0
 script = ExtResource("1_8etcy")
 Tagged = false
@@ -38,6 +59,7 @@ visible = false
 shape = SubResource("RectangleShape2D_cekun")
 
 [node name="TagIndicator" type="TextureRect" parent="Player1" unique_id=862172544]
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -52,7 +74,7 @@ grow_vertical = 2
 texture = ExtResource("3_321ql")
 
 [node name="Player2" type="CharacterBody2D" parent="." unique_id=573689232 groups=["Players"]]
-position = Vector2(1420, 300)
+position = Vector2(1420, 700)
 floor_snap_length = 400.0
 script = ExtResource("1_8etcy")
 PlayerID = 2
@@ -82,8 +104,7 @@ offset_right = 20.0
 offset_bottom = -30.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("PlaceholderTexture2D_cekun")
-stretch_mode = 1
+texture = ExtResource("3_321ql")
 
 [node name="Collidable" type="MeshInstance2D" parent="." unique_id=1743889766]
 position = Vector2(960, 1030)
@@ -130,29 +151,6 @@ script = ExtResource("2_yprpe")
 
 [node name="TagHandler" type="Node2D" parent="." unique_id=340349056]
 script = ExtResource("2_frf35")
-
-[node name="UI" type="CanvasLayer" parent="." unique_id=572112311]
-
-[node name="Root" type="Control" parent="UI" unique_id=953580475]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="TagText" type="RichTextLabel" parent="UI/Root" unique_id=230953306]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = -1400.0
-offset_top = 185.0
-offset_bottom = 485.0
-theme_override_constants/outline_size = 30
-theme_override_font_sizes/italics_font_size = 200
-bbcode_enabled = true
-text = "[i]Tag! You're It!"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="Powers" type="Node2D" parent="." unique_id=920421537]
 script = ExtResource("4_ybmw1")

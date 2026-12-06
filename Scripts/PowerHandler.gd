@@ -9,8 +9,9 @@ func SpawnPower(SpawnedPower: String, Position: Vector2):
 	var NewPower: Power = PowerScript.new()
 	
 	NewPower.SpawningPosition = Position
+	NewPower.name = SpawnedPower
 	add_child(NewPower)
 	return NewPower
 
 func _ready() -> void:
-	SpawnPower("SuperJump", Vector2(900, 500))
+	SpawnPower("SuperJump", Vector2(900, 800))

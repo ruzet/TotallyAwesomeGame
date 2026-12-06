@@ -23,6 +23,7 @@ const TaggedAccel = 9999.0
 const TaggedDecel = 9999.0
 
 var Direction = Vector2.ZERO
+var CurrentPower = ""
 var CoyoteTimer = 0.0
 var TagIFrameTimer = 0.0
 var KnockbackTimer = 0.0

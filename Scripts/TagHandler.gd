@@ -23,9 +23,9 @@ func Tag(Receiver: Player, Giver: Player):
 	StartTween.set_trans(Tween.TRANS_QUINT)
 	StartTween.set_ease(Tween.EASE_OUT)
 	StartTween.set_parallel(true)
-	StartTween.tween_property(Camera, "CustomPosition", TagPoint, 2)
-	StartTween.tween_property(Camera, "CustomZoom", Vector2(5, 5), 2)
-	StartTween.tween_property(TagText, "global_position", Vector2(280, 185), 2)
+	StartTween.tween_property(Camera, "CustomPosition", TagPoint, 1)
+	StartTween.tween_property(Camera, "CustomZoom", Vector2(5, 5), 1)
+	StartTween.tween_property(TagText, "global_position", Vector2(260, 185), 1)
 	StartTween.play()
 	
 	await get_tree().create_timer(2).timeout
@@ -37,12 +37,12 @@ func Tag(Receiver: Player, Giver: Player):
 	EndTween.set_trans(Tween.TRANS_QUINT)
 	EndTween.set_ease(Tween.EASE_IN)
 	EndTween.set_parallel(true)
-	EndTween.tween_property(Camera, "CustomPosition", StartingPosition, 2)
-	EndTween.tween_property(Camera, "CustomZoom", StartingZoom, 2)
-	EndTween.tween_property(TagText, "global_position", Vector2(2500, 185), 2)
+	EndTween.tween_property(Camera, "CustomPosition", StartingPosition, 1)
+	EndTween.tween_property(Camera, "CustomZoom", StartingZoom, 1)
+	EndTween.tween_property(TagText, "global_position", Vector2(1920, 185), 1)
 	EndTween.play()
 	
-	await get_tree().create_timer(2).timeout
+	await get_tree().create_timer(1).timeout
 	
 	var GiverBlastForce = (Giver.global_position - TagPoint).normalized() * BlastStrength
 	var ReceiverBlastForce = (Receiver.global_position - TagPoint).normalized() * BlastStrength
