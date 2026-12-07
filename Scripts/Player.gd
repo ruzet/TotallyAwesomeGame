@@ -24,6 +24,7 @@ const TaggedDecel = 9999.0
 
 var Direction = Vector2.ZERO
 var CurrentPower = ""
+var LastPower = ""
 var CoyoteTimer = 0.0
 var TagIFrameTimer = 0.0
 var KnockbackTimer = 0.0
@@ -38,8 +39,16 @@ func _RotateBasedOnGround():
 		if get_floor_angle() > floor_max_angle: return
 		var FloorAngle = get_floor_angle()
 		rotation = FloorAngle
-	else:
-		rotation = 0
+	else: rotation = 0
+	
+func _UpdatePowerIndicator():
+	LastPower = CurrentPower
+	if CurrentPower == "":
+		$"PowerIndicator".visible = false
+		return
+	var PowerScript: Power = load("res://Scripts/Powers/" + CurrentPower + ".gd").new()
+	$"PowerIndicator".texture = load(PowerScript.IconPath)
+	$"PowerIndicator".visible = true
 
 func _input(Event: InputEvent) -> void:
 	if Event.is_action_pressed("P" + str(PlayerID) + "Up") && (is_on_floor() || CoyoteTimer > 0) && !JustJumped:
@@ -48,11 +57,13 @@ func _input(Event: InputEvent) -> void:
 		await get_tree().create_timer(0.1).timeout
 		JustJumped = false
 	if Event.is_action_pressed("P" + str(PlayerID) + "Down"):
-		if CurrentPower == null: return
+		if CurrentPower == "": return
 		var PowerScript = load("res://Scripts/Powers/" + CurrentPower + ".gd").new()
 		PowerScript.OnSpawn(self)
+		CurrentPower = ""
 
 func _physics_process(Delta: float) -> void:
+	if LastPower != CurrentPower: _UpdatePowerIndicator()
 	if Hitstun: return
 	var ChosenSpeed = TaggedSpeed if Tagged else RegularSpeed
 	var ChosenAccel = TaggedAccel if Tagged else RegularAccel

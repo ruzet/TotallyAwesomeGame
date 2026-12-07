@@ -32,5 +32,6 @@ func _process(Delta: float) -> void:
 
 func _PowerCollected(Body: Player):
 	if Body is not Player: return
+	if Body.CurrentPower != "": return
 	Body.CurrentPower = name
 	queue_free()

@@ -65,9 +65,12 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_321ql")
 
-[node name="Sprite2D" type="Sprite2D" parent="Player1" unique_id=337072960]
+[node name="Body" type="Sprite2D" parent="Player1" unique_id=337072960]
 modulate = Color(0.18431373, 0.45490196, 1, 1)
 texture = ExtResource("2_ybmw1")
+
+[node name="PowerIndicator" type="Sprite2D" parent="Player1" unique_id=758081762]
+scale = Vector2(0.3, 0.3)
 
 [node name="Player2" type="CharacterBody2D" parent="." unique_id=573689232 groups=["Players"]]
 position = Vector2(1620, 800)
@@ -94,9 +97,12 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_321ql")
 
-[node name="Sprite2D" type="Sprite2D" parent="Player2" unique_id=1123537710]
+[node name="Body" type="Sprite2D" parent="Player2" unique_id=1123537710]
 modulate = Color(0.93333334, 0.17254902, 0.3529412, 1)
 texture = ExtResource("2_ybmw1")
+
+[node name="PowerIndicator" type="Sprite2D" parent="Player2" unique_id=1593022676]
+scale = Vector2(0.3, 0.3)
 
 [node name="Camera" type="Camera2D" parent="." unique_id=268942228]
 limit_left = 0
